@@ -96,14 +96,6 @@
     .mobile-bottom-nav {
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
-    @media (max-width: 767px) {
-      .mobile-bottom-nav {
-        bottom: calc(68px + env(safe-area-inset-bottom)) !important;
-      }
-      body {
-        padding-bottom: calc(5rem + 68px + env(safe-area-inset-bottom)) !important;
-      }
-    }
     .pin-dot {
       width: 14px;
       height: 14px;
@@ -173,7 +165,7 @@
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-amber-900">
         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0"></i>
-        <span>أنت بتجرب دلوقتي <strong>نموذج محمود من الفيديو</strong> (مرتب 15,000 ج.م). تقدر تعدل أو تبدأ بأرقامك على نضافة في أي وقت.</span>
+        <span>أنت بتجرب دلوقتي نموذج تجريبي بأرقام افتراضية (مرتب 15,000 ج.م). تقدر تعدل أو تبدأ بأرقامك على نضافة في أي وقت.</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="startFreshBtn" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
@@ -547,7 +539,7 @@
           </div>
         </div>
 
-        <!-- Comparison: Video Mahmoud vs Plan -->
+        <!-- Comparison: Sample Budget vs Plan -->
         <div class="glass-card rounded-2xl p-6">
           <h2 class="text-lg font-extrabold text-slate-900 mb-1 flex items-center gap-2">
             <i data-lucide="scale" class="w-5 h-5 text-blue-600"></i>
@@ -583,7 +575,7 @@
               <i data-lucide="calculator" class="w-5 h-5 text-emerald-600"></i>
               قوة التحويش التراكمي
             </h2>
-            <p class="text-xs text-slate-500 mt-1">افتكر كلام هشام: 3,000 جنيه في الشهر مش قليلة — في 6 شهور بـ 18,000 وفي سنة بـ 36,000!</p>
+            <p class="text-xs text-slate-500 mt-1">افتكر إن 3,000 جنيه في الشهر مش قليلة، في 6 شهور بـ 18,000 وفي سنة بـ 36,000!</p>
           </div>
 
           <div>
@@ -703,7 +695,7 @@
             </label>
             <button id="loadDemoBtn" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              تحميل مثال محمود
+              تحميل نموذج تجريبي
             </button>
             <button id="clearAllBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -982,7 +974,7 @@
       return d.toISOString().slice(0, 10);
     }
 
-    function createMahmoudDemoState() {
+    function createExampleDemoState() {
       const t = new Date();
       const ym = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`;
       return {
@@ -1026,7 +1018,7 @@
       } catch (e) {
         // localStorage unavailable or blocked
       }
-      return createMahmoudDemoState();
+      return createExampleDemoState();
     }
 
     function saveState() {
@@ -1443,7 +1435,7 @@
       let runOutDay = 30;
       if (stats.totalExpenses > 0 && stats.totalIncome > 0) {
         if (stats.remaining <= 0 && stats.savingsActual === 0) {
-          // Calculate based on Mahmoud's pattern or overspending
+          // Calculate based on the sample spending pattern or overspending
           const burnRatio = stats.totalExpenses / stats.totalIncome;
           if (wantsRatio > 0.4) {
             runOutDay = 18;
@@ -1716,7 +1708,7 @@
         renderAll();
       });
       document.getElementById('startFreshBtn').addEventListener('click', () => {
-        openConfirm('ابدأ بأرقامك على نضافة؟', 'هنمسح نموذج محمود عشان تدخّل مرتبك ومصاريفك الخاصة.', () => {
+        openConfirm('ابدأ بأرقامك على نضافة؟', 'هنمسح النموذج التجريبي عشان تدخّل مرتبك ومصاريفك الخاصة.', () => {
           state = createEmptyState();
           saveState();
           syncCalcInputs();
@@ -1875,12 +1867,12 @@
       document.getElementById('txFilterBucket').addEventListener('change', renderTransactionsTable);
       document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
       document.getElementById('loadDemoBtn').addEventListener('click', () => {
-        openConfirm('تحميل مثال محمود من الفيديو؟', 'هيستبدل البيانات الحالية بأرقام محمود (15,000 ج.م).', () => {
-          state = createMahmoudDemoState();
+        openConfirm('تحميل النموذج التجريبي؟', 'هيستبدل البيانات الحالية بأرقام افتراضية (15,000 ج.م).', () => {
+          state = createExampleDemoState();
           saveState();
           syncCalcInputs();
           renderAll();
-          showToast('تم تحميل مثال محمود!', 'info');
+          showToast('تم تحميل النموذج التجريبي!', 'info');
         });
       });
       document.getElementById('clearAllBtn').addEventListener('click', () => {
